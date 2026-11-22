@@ -1,0 +1,79 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <h1>Trouvez votre maison, votre terrain ou votre chambre à <span>Ranérou</span></h1>
+    <p class="hero-sub">Vendez, achetez et louez en toute simplicité, entre habitants de Ranérou, du Ferlo et de la diaspora.</p>
+    <%- include('partials/search-form') %>
+    <div class="hero-stats">
+      <div><strong><%= stats.vente %></strong><span>biens à vendre</span></div>
+      <div><strong><%= stats.location %></strong><span>biens à louer</span></div>
+      <div><strong><%= stats.demandes %></strong><span>personnes cherchent</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="container actions">
+  <a class="action" href="/publier?transaction=vente">
+    <span class="action-icon">🏷️</span>
+    <strong>Je veux vendre</strong>
+    <span>Publiez gratuitement votre maison ou terrain avec photos.</span>
+  </a>
+  <a class="action" href="/annonces?transaction=vente">
+    <span class="action-icon">🏠</span>
+    <strong>Je veux acheter</strong>
+    <span>Parcourez les biens à vendre et contactez directement le vendeur.</span>
+  </a>
+  <a class="action" href="/publier?transaction=location">
+    <span class="action-icon">🔑</span>
+    <strong>Je mets en location</strong>
+    <span>Louez votre chambre, appartement ou boutique.</span>
+  </a>
+  <a class="action" href="/demandes/nouvelle">
+    <span class="action-icon">🔎</span>
+    <strong>Je cherche un bien</strong>
+    <span>Décrivez ce que vous cherchez, les propriétaires vous appellent.</span>
+  </a>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>Dernières annonces</h2>
+    <a href="/annonces">Voir toutes les annonces →</a>
+  </div>
+  <% if (latest.length) { %>
+    <div class="grid">
+      <% latest.forEach(l => { %><%- include('partials/card', { l }) %><% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty">
+      <p>Aucune annonce pour le moment. Soyez le premier à publier !</p>
+      <a class="btn btn-primary" href="/publier">Publier une annonce</a>
+    </div>
+  <% } %>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>Ils cherchent un bien</h2>
+    <a href="/demandes">Toutes les recherches →</a>
+  </div>
+  <% if (demands.length) { %>
+    <div class="demand-list">
+      <% demands.forEach(d => { %><%- include('partials/demand', { d }) %><% }) %>
+    </div>
+  <% } else { %>
+    <p class="muted">Aucune recherche publiée pour le moment. <a href="/demandes/nouvelle">Publiez la vôtre</a>.</p>
+  <% } %>
+</section>
+
+<section class="container section how">
+  <h2>Comment ça marche ?</h2>
+  <ol class="steps">
+    <li><strong>Créez un compte</strong> avec votre numéro de téléphone.</li>
+    <li><strong>Publiez</strong> votre annonce (photos, prix, localité) ou votre recherche.</li>
+    <li><strong>Échangez directement</strong> par appel, WhatsApp ou message.</li>
+  </ol>
+</section>
+
+<%- include('partials/footer') %>

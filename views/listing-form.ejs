@@ -1,0 +1,105 @@
+<%- include('partials/header') %>
+<% const v = values || {}; %>
+<section class="container section narrow">
+  <h1><%= title %></h1>
+  <% if (!editing && config.moderation && !user.isAdmin) { %>
+    <p class="muted">Votre annonce sera vérifiée par un administrateur avant d'être publiée.</p>
+  <% } %>
+
+  <% if (errors.length) { %>
+    <div class="alert alert-error"><ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div>
+  <% } %>
+
+  <form class="form" method="post" enctype="multipart/form-data"
+        action="<%= editing ? `/annonces/${v.id}/modifier` : '/publier' %>">
+
+    <fieldset>
+      <legend>Que souhaitez-vous faire ?</legend>
+      <div class="seg seg-lg">
+        <% for (const [k, label] of Object.entries(config.transactions)) { %>
+          <label><input type="radio" name="transaction_type" value="<%= k %>" required <%= v.transaction_type === k ? 'checked' : '' %>><span><%= k === 'vente' ? 'Vendre' : 'Mettre en location' %></span></label>
+        <% } %>
+      </div>
+    </fieldset>
+
+    <div class="row">
+      <label>Type de bien *
+        <select name="property_type" required>
+          <option value="">— Choisir —</option>
+          <% for (const [k, label] of Object.entries(config.types)) { %>
+            <option value="<%= k %>" <%= v.property_type === k ? 'selected' : '' %>><%= label %></option>
+          <% } %>
+        </select>
+      </label>
+      <label>Localité *
+        <select name="localite" required>
+          <option value="">— Choisir —</option>
+          <% for (const loc of config.localites) { %>
+            <option value="<%= loc %>" <%= v.localite === loc ? 'selected' : '' %>><%= loc %></option>
+          <% } %>
+        </select>
+      </label>
+    </div>
+
+    <label>Quartier / précision de l'adresse
+      <input name="quartier" maxlength="120" placeholder="Ex : près du marché, route de Linguère…" value="<%= v.quartier || '' %>">
+    </label>
+
+    <label>Titre de l'annonce *
+      <input name="title" required minlength="5" maxlength="120" placeholder="Ex : Maison 3 chambres clôturée avec forage" value="<%= v.title || '' %>">
+    </label>
+
+    <div class="row">
+      <label>Prix (FCFA) *
+        <input name="price" required inputmode="numeric" placeholder="Ex : 15000000" value="<%= v.price ?? '' %>">
+      </label>
+      <label class="period-field">Période de location
+        <select name="price_period">
+          <% for (const [k, label] of Object.entries(config.pricePeriods)) { %>
+            <option value="<%= k %>" <%= (v.price_period || 'mois') === k ? 'selected' : '' %>><%= label %></option>
+          <% } %>
+        </select>
+      </label>
+    </div>
+
+    <div class="row">
+      <label>Surface (m²)
+        <input name="surface" inputmode="numeric" placeholder="Ex : 300" value="<%= v.surface ?? '' %>">
+      </label>
+      <label>Nombre de pièces
+        <input name="rooms" inputmode="numeric" placeholder="Ex : 4" value="<%= v.rooms ?? '' %>">
+      </label>
+    </div>
+
+    <label>Description *
+      <textarea name="description" required minlength="20" maxlength="5000" rows="7"
+        placeholder="État du bien, papiers disponibles (titre foncier, délibération…), eau, électricité, accès, conditions…"><%= v.description || '' %></textarea>
+    </label>
+
+    <label>Numéro à contacter (si différent du vôtre)
+      <input name="contact_phone" placeholder="Ex : 77 123 45 67" value="<%= v.contact_phone ? (/^\d+$/.test(v.contact_phone) ? h.displayPhone(v.contact_phone) : v.contact_phone) : '' %>">
+    </label>
+
+    <% if (photos.length) { %>
+      <fieldset>
+        <legend>Photos actuelles (cochez pour supprimer)</legend>
+        <div class="photo-edit">
+          <% photos.forEach(p => { %>
+            <label class="photo-item">
+              <img src="/uploads/<%= p.filename %>" alt="">
+              <span><input type="checkbox" name="delete_photos" value="<%= p.id %>"> Supprimer</span>
+            </label>
+          <% }) %>
+        </div>
+      </fieldset>
+    <% } %>
+
+    <label>Ajouter des photos (max <%= config.maxPhotos %>, <%= config.maxPhotoSizeMB %> Mo chacune)
+      <input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple data-max="<%= config.maxPhotos %>">
+    </label>
+    <div class="photo-preview" aria-live="polite"></div>
+
+    <button class="btn btn-primary btn-lg" type="submit"><%= editing ? 'Enregistrer les modifications' : "Publier l'annonce" %></button>
+  </form>
+</section>
+<%- include('partials/footer') %>

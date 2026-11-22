@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+<% const labels = { en_attente: 'En attente', publiee: 'Publiées', refusee: 'Refusées', conclue: 'Vendues / louées' }; %>
+<section class="container section">
+  <div class="section-head">
+    <h1>Administration</h1>
+    <a class="btn btn-outline" href="/admin/utilisateurs">Gérer les utilisateurs</a>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><strong><%= counts.en_attente || 0 %></strong><span>à valider</span></div>
+    <div class="stat"><strong><%= counts.publiee || 0 %></strong><span>annonces en ligne</span></div>
+    <div class="stat"><strong><%= totals.users %></strong><span>utilisateurs</span></div>
+    <div class="stat"><strong><%= totals.demands %></strong><span>recherches actives</span></div>
+    <div class="stat"><strong><%= totals.messages %></strong><span>messages échangés</span></div>
+  </div>
+
+  <% if (!config.moderation) { %>
+    <p class="alert alert-info">La modération est désactivée (MODERATION=false) : les annonces sont publiées immédiatement.</p>
+  <% } %>
+
+  <nav class="tabs">
+    <% statuses.forEach(s => { %>
+      <a href="/admin?statut=<%= s %>" class="<%= s === status ? 'active' : '' %>"><%= labels[s] %> (<%= counts[s] || 0 %>)</a>
+    <% }) %>
+  </nav>
+
+  <% if (items.length) { %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th></th><th>Annonce</th><th>Annonceur</th><th>Prix</th><th>Date</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% items.forEach(l => { %>
+            <tr>
+              <td><img class="mini" src="<%= l.cover ? '/uploads/' + l.cover : '/img/placeholder.svg' %>" alt=""></td>
+              <td><a href="/annonces/<%= l.id %>"><%= l.title %></a><br><span class="muted small"><%= config.transactions[l.transaction_type] %> · <%= config.types[l.property_type] %> · <%= l.localite %></span></td>
+              <td><%= l.owner_name %><br><a class="small" href="tel:+<%= l.owner_phone %>"><%= h.displayPhone(l.owner_phone) %></a></td>
+              <td><%= h.formatPrice(l.price, l.price_period) %></td>
+              <td class="small"><%= h.formatDate(l.created_at) %></td>
+              <td class="nowrap">
+                <% if (l.status !== 'publiee' && l.status !== 'conclue') { %>
+                  <form method="post" action="/admin/annonces/<%= l.id %>/valider" class="inline"><input type="hidden" name="retour" value="<%= status %>"><button class="btn btn-small btn-primary">Valider</button></form>
+                <% } %>
+                <% if (l.status !== 'refusee') { %>
+                  <form method="post" action="/admin/annonces/<%= l.id %>/refuser" class="inline"><input type="hidden" name="retour" value="<%= status %>"><button class="btn btn-small btn-outline">Refuser</button></form>
+                <% } %>
+                <form method="post" action="/annonces/<%= l.id %>/supprimer" class="inline" data-confirm="Supprimer définitivement cette annonce ?"><button class="btn btn-small btn-danger-outline">Supprimer</button></form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="muted">Aucune annonce dans cette catégorie.</p>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

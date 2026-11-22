@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %><%= title.includes(config.siteName) ? '' : ' | ' + config.siteName %></title>
+  <meta name="description" content="<%= typeof description !== 'undefined' ? description : 'Achetez, vendez et louez maisons, terrains, chambres et boutiques à Ranérou et dans le département de Ranérou-Ferlo (Matam, Sénégal).' %>">
+  <meta name="theme-color" content="#2f6b4f">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="/" aria-label="Accueil <%= config.siteName %>">
+      <img src="/img/favicon.svg" alt="" width="34" height="34">
+      <span><strong><%= config.siteName %></strong><small>Immobilier · Ranérou</small></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="main-nav" class="main-nav">
+      <a href="/annonces?transaction=vente" class="<%= query.transaction === 'vente' ? 'active' : '' %>">Acheter</a>
+      <a href="/annonces?transaction=location" class="<%= query.transaction === 'location' ? 'active' : '' %>">Louer</a>
+      <a href="/demandes" class="<%= currentPath.startsWith('/demandes') ? 'active' : '' %>">Recherches</a>
+      <% if (user) { %>
+        <% if (user.isAdmin) { %><a href="/admin" class="<%= currentPath.startsWith('/admin') ? 'active' : '' %>">Admin</a><% } %>
+        <a href="/mon-compte" class="<%= currentPath === '/mon-compte' ? 'active' : '' %>">Mon compte</a>
+        <form method="post" action="/deconnexion" class="inline"><button class="link-btn">Déconnexion</button></form>
+      <% } else { %>
+        <a href="/connexion">Connexion</a>
+      <% } %>
+      <a href="/publier" class="btn btn-accent">+ Publier une annonce</a>
+    </nav>
+  </div>
+</header>
+<% if (flash) { %>
+  <div class="container"><div class="alert alert-<%= flash.type %>" role="status"><%= flash.msg %></div></div>
+<% } %>
+<main>

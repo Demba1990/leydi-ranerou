@@ -1,0 +1,23 @@
+<form class="search-form" method="get" action="/annonces">
+  <div class="seg">
+    <label><input type="radio" name="transaction" value="" <%= !query.transaction ? 'checked' : '' %>><span>Tout</span></label>
+    <label><input type="radio" name="transaction" value="vente" <%= query.transaction === 'vente' ? 'checked' : '' %>><span>Acheter</span></label>
+    <label><input type="radio" name="transaction" value="location" <%= query.transaction === 'location' ? 'checked' : '' %>><span>Louer</span></label>
+  </div>
+  <div class="search-fields">
+    <select name="type" aria-label="Type de bien">
+      <option value="">Tous les biens</option>
+      <% for (const [k, v] of Object.entries(config.types)) { %>
+        <option value="<%= k %>" <%= query.type === k ? 'selected' : '' %>><%= v %></option>
+      <% } %>
+    </select>
+    <select name="localite" aria-label="Localité">
+      <option value="">Toutes les localités</option>
+      <% for (const loc of config.localites) { %>
+        <option value="<%= loc %>" <%= query.localite === loc ? 'selected' : '' %>><%= loc %></option>
+      <% } %>
+    </select>
+    <input type="text" name="prix_max" inputmode="numeric" placeholder="Budget max (FCFA)" value="<%= query.prix_max || '' %>" aria-label="Budget maximum">
+    <button class="btn btn-primary" type="submit">Rechercher</button>
+  </div>
+</form>

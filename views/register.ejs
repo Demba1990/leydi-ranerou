@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<section class="container section auth-box">
+  <h1>Créer un compte</h1>
+  <p class="muted">Gratuit. Votre numéro sert à vous connecter et à être contacté.</p>
+  <% if (errors.length) { %>
+    <div class="alert alert-error"><ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div>
+  <% } %>
+  <form class="form" method="post" action="/inscription">
+    <input type="hidden" name="suite" value="<%= suite %>">
+    <label>Nom complet *<input name="name" required maxlength="80" autocomplete="name" value="<%= values.name || '' %>"></label>
+    <label>Téléphone *<input name="phone" required type="tel" autocomplete="tel" placeholder="77 123 45 67 (ou +33… depuis l'étranger)" value="<%= values.phone || '' %>"></label>
+    <label>E-mail (facultatif)<input name="email" type="email" autocomplete="email" value="<%= values.email || '' %>"></label>
+    <label>Mot de passe *<input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+    <label>Confirmer le mot de passe *<input name="password2" type="password" required minlength="6" autocomplete="new-password"></label>
+    <button class="btn btn-primary btn-block btn-lg">Créer mon compte</button>
+  </form>
+  <p class="center">Déjà inscrit ? <a href="/connexion<%= suite ? '?suite=' + encodeURIComponent(suite) : '' %>">Se connecter</a></p>
+</section>
+<%- include('partials/footer') %>

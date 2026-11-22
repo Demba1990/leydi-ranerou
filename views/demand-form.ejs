@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+<% const v = values || {}; %>
+<section class="container section narrow">
+  <h1>Publier une recherche</h1>
+  <p class="muted">Vous cherchez à acheter ou à louer ? Décrivez votre besoin : les propriétaires et vendeurs pourront vous appeler directement.</p>
+
+  <% if (errors.length) { %>
+    <div class="alert alert-error"><ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div>
+  <% } %>
+
+  <form class="form" method="post" action="/demandes/nouvelle">
+    <fieldset>
+      <legend>Je cherche à…</legend>
+      <div class="seg seg-lg">
+        <label><input type="radio" name="transaction_type" value="achat" required <%= v.transaction_type === 'achat' ? 'checked' : '' %>><span>Acheter</span></label>
+        <label><input type="radio" name="transaction_type" value="location" <%= v.transaction_type === 'location' ? 'checked' : '' %>><span>Louer</span></label>
+      </div>
+    </fieldset>
+    <div class="row">
+      <label>Type de bien *
+        <select name="property_type" required>
+          <option value="">— Choisir —</option>
+          <% for (const [k, label] of Object.entries(config.types)) { %>
+            <option value="<%= k %>" <%= v.property_type === k ? 'selected' : '' %>><%= label %></option>
+          <% } %>
+        </select>
+      </label>
+      <label>Localité *
+        <select name="localite" required>
+          <option value="">— Choisir —</option>
+          <% for (const loc of config.localites) { %>
+            <option value="<%= loc %>" <%= v.localite === loc ? 'selected' : '' %>><%= loc %></option>
+          <% } %>
+        </select>
+      </label>
+    </div>
+    <label>Budget maximum (FCFA)
+      <input name="budget_max" inputmode="numeric" placeholder="Ex : 50000 par mois ou 5000000" value="<%= v.budget_max || '' %>">
+    </label>
+    <label>Détails de votre recherche *
+      <textarea name="details" required minlength="10" maxlength="2000" rows="5" placeholder="Ex : Je cherche une chambre meublée près du lycée, à partir du mois prochain."><%= v.details || '' %></textarea>
+    </label>
+    <p class="muted">Votre nom et votre numéro de téléphone (<%= h.displayPhone(user.phone) %>) seront affichés pour qu'on puisse vous contacter.</p>
+    <button class="btn btn-primary btn-lg" type="submit">Publier ma recherche</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

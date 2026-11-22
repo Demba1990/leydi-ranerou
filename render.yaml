@@ -1,0 +1,28 @@
+# Déploiement sur Render (https://render.com) via "New > Blueprint".
+#
+# OFFRE GRATUITE (test) : pas de disque persistant. Les annonces, comptes et photos
+# sont EFFACÉS à chaque redémarrage (le service gratuit s'endort après ~15 min sans visite).
+#
+# Pour passer en production, remplacez "plan: free" par "plan: starter" et
+# décommentez le bloc "disk" ci-dessous.
+services:
+  - type: web
+    name: leydi-ranerou
+    runtime: docker
+    plan: free
+    healthCheckPath: /sante
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+      - key: ADMIN_PHONE
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CONTACT_PHONE
+        sync: false
+    # disk:
+    #   name: ranerou-data
+    #   mountPath: /data
+    #   sizeGB: 1

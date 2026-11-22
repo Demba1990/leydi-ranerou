@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <h1><%= title %></h1>
+    <%- include('partials/search-form') %>
+  </div>
+</section>
+
+<section class="container section">
+  <form class="filters" method="get" action="/annonces">
+    <% for (const k of ['transaction', 'type', 'localite', 'prix_max']) { if (query[k]) { %>
+      <input type="hidden" name="<%= k %>" value="<%= query[k] %>">
+    <% } } %>
+    <input type="search" name="q" placeholder="Mot-clé (ex : clôturé, carrelé…)" value="<%= query.q || '' %>" aria-label="Mot-clé">
+    <input type="text" name="prix_min" inputmode="numeric" placeholder="Prix min" value="<%= query.prix_min || '' %>" aria-label="Prix minimum">
+    <select name="pieces" aria-label="Pièces minimum">
+      <option value="">Pièces</option>
+      <% [1, 2, 3, 4, 5].forEach(n => { %><option value="<%= n %>" <%= String(query.pieces) === String(n) ? 'selected' : '' %>><%= n %>+</option><% }) %>
+    </select>
+    <select name="tri" aria-label="Trier">
+      <option value="">Plus récentes</option>
+      <option value="prix_asc" <%= query.tri === 'prix_asc' ? 'selected' : '' %>>Prix croissant</option>
+      <option value="prix_desc" <%= query.tri === 'prix_desc' ? 'selected' : '' %>>Prix décroissant</option>
+    </select>
+    <button class="btn btn-outline" type="submit">Filtrer</button>
+    <a class="link" href="/annonces">Réinitialiser</a>
+  </form>
+
+  <p class="muted result-count"><%= total %> annonce<%= total > 1 ? 's' : '' %> trouvée<%= total > 1 ? 's' : '' %></p>
+
+  <% if (items.length) { %>
+    <div class="grid">
+      <% items.forEach(l => { %><%- include('partials/card', { l }) %><% }) %>
+    </div>
+    <% if (pages > 1) { %>
+      <nav class="pagination" aria-label="Pages">
+        <% if (page > 1) { %><a href="<%= h.queryUrl('/annonces', query, { page: page - 1 }) %>">← Précédent</a><% } %>
+        <span>Page <%= page %> / <%= pages %></span>
+        <% if (page < pages) { %><a href="<%= h.queryUrl('/annonces', query, { page: page + 1 }) %>">Suivant →</a><% } %>
+      </nav>
+    <% } %>
+  <% } else { %>
+    <div class="empty">
+      <p>Aucune annonce ne correspond à votre recherche.</p>
+      <p>Publiez votre recherche : les propriétaires pourront vous contacter.</p>
+      <a class="btn btn-primary" href="/demandes/nouvelle?transaction=<%= query.transaction === 'location' ? 'location' : 'achat' %>">Publier ma recherche</a>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

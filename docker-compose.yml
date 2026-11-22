@@ -1,0 +1,13 @@
+# Déploiement sur un serveur (VPS) : docker compose up -d --build
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file: .env
+    volumes:
+      - ranerou-data:/data
+
+volumes:
+  ranerou-data:

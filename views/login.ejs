@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<section class="container section auth-box">
+  <h1>Connexion</h1>
+  <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+  <form class="form" method="post" action="/connexion">
+    <input type="hidden" name="suite" value="<%= suite %>">
+    <label>Téléphone<input name="phone" type="tel" required autocomplete="tel" placeholder="77 123 45 67" value="<%= phone %>"></label>
+    <label>Mot de passe<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn btn-primary btn-block btn-lg">Se connecter</button>
+  </form>
+  <p class="center">Pas encore de compte ? <a href="/inscription<%= suite ? '?suite=' + encodeURIComponent(suite) : '' %>">Créer un compte</a></p>
+  <p class="center muted small">Mot de passe oublié ? Contactez l'administrateur du site.</p>
+</section>
+<%- include('partials/footer') %>

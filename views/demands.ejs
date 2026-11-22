@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+<section class="page-head">
+  <div class="container">
+    <h1><%= title %></h1>
+    <p>Acheteurs et locataires qui ont publié leur recherche. Vous avez le bien qu'il leur faut ? Appelez-les !</p>
+    <a class="btn btn-accent" href="/demandes/nouvelle">+ Publier ma recherche</a>
+  </div>
+</section>
+<section class="container section">
+  <form class="filters" method="get" action="/demandes">
+    <select name="transaction" aria-label="Type de recherche">
+      <option value="">Achat et location</option>
+      <% for (const [k, label] of Object.entries(config.demandTransactions)) { %>
+        <option value="<%= k %>" <%= query.transaction === k ? 'selected' : '' %>><%= label %></option>
+      <% } %>
+    </select>
+    <select name="type" aria-label="Type de bien">
+      <option value="">Tous les biens</option>
+      <% for (const [k, label] of Object.entries(config.types)) { %>
+        <option value="<%= k %>" <%= query.type === k ? 'selected' : '' %>><%= label %></option>
+      <% } %>
+    </select>
+    <button class="btn btn-outline">Filtrer</button>
+  </form>
+  <% if (demands.length) { %>
+    <div class="demand-list">
+      <% demands.forEach(d => { %><%- include('partials/demand', { d }) %><% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty"><p>Aucune recherche ne correspond.</p></div>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

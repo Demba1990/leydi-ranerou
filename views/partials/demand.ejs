@@ -1,0 +1,21 @@
+<article class="demand">
+  <div class="demand-head">
+    <span class="badge badge-<%= d.transaction_type === 'achat' ? 'vente' : 'location' %>"><%= config.demandTransactions[d.transaction_type] %></span>
+    <strong><%= config.types[d.property_type] %></strong>
+    <span class="muted">· <%= d.localite %></span>
+  </div>
+  <p><%= d.details %></p>
+  <div class="demand-foot">
+    <span><% if (d.budget_max) { %>Budget max : <strong><%= h.formatPrice(d.budget_max) %></strong><% } else { %>Budget à discuter<% } %></span>
+    <span class="muted"><%= d.user_name %> · <%= h.timeAgo(d.created_at) %></span>
+  </div>
+  <div class="demand-actions">
+    <a class="btn btn-small btn-outline" href="tel:+<%= d.user_phone %>">📞 Appeler</a>
+    <a class="btn btn-small btn-whatsapp" target="_blank" rel="noopener" href="<%= h.whatsappLink(d.user_phone, `Bonjour ${d.user_name}, j'ai vu votre recherche sur ${config.siteName} (${config.types[d.property_type]} – ${d.localite}).`) %>">WhatsApp</a>
+    <% if (user && (user.id === d.user_id || user.isAdmin)) { %>
+      <form method="post" action="/demandes/<%= d.id %>/supprimer" class="inline" data-confirm="Supprimer cette recherche ?">
+        <button class="btn btn-small btn-danger-outline">Supprimer</button>
+      </form>
+    <% } %>
+  </div>
+</article>

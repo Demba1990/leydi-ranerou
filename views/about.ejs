@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<section class="container section narrow prose">
+  <h1>À propos de <%= config.siteName %></h1>
+  <p><strong><%= config.siteName %></strong> (« le pays de Ranérou » en pulaar) est une plateforme gratuite qui met en relation les habitants de Ranérou, du département de Ranérou-Ferlo et de la diaspora qui souhaitent <strong>vendre, acheter ou louer</strong> un bien : maisons, chambres, terrains à bâtir, terrains agricoles et boutiques.</p>
+
+  <h2>Conseils pour une transaction sûre</h2>
+  <ul>
+    <li><strong>Visitez toujours le bien</strong> avant de payer quoi que ce soit, ou faites-le visiter par un proche de confiance.</li>
+    <li><strong>Vérifiez les papiers</strong> : titre foncier, bail, ou délibération du conseil municipal pour les terrains du domaine national. Renseignez-vous auprès de la mairie et des services des Domaines / du Cadastre.</li>
+    <li><strong>Passez chez le notaire</strong> pour une vente : l'acte notarié protège l'acheteur comme le vendeur.</li>
+    <li><strong>Pour une location</strong>, signez un contrat de bail écrit et demandez un reçu pour chaque paiement (caution, loyers).</li>
+    <li><strong>Méfiez-vous</strong> des prix anormalement bas et des personnes qui demandent une avance par transfert d'argent sans visite.</li>
+  </ul>
+
+  <h2>Publier une annonce</h2>
+  <p>Créez un compte avec votre numéro de téléphone, puis cliquez sur « Publier une annonce ». Ajoutez de bonnes photos (façade, pièces, cour) et une description précise : c'est ce qui attire les acheteurs.<% if (config.moderation) { %> Chaque annonce est vérifiée par l'équipe avant d'être mise en ligne.<% } %></p>
+
+  <% if (config.contactPhone) { %>
+    <h2>Nous contacter</h2>
+    <p>Téléphone / WhatsApp : <a href="tel:+<%= h.normalizePhone(config.contactPhone) %>"><%= h.displayPhone(h.normalizePhone(config.contactPhone)) %></a></p>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

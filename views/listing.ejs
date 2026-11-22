@@ -1,0 +1,115 @@
+<%- include('partials/header', { description: listing.description.slice(0, 160) }) %>
+
+<section class="container section listing-page">
+  <a class="back" href="/annonces?transaction=<%= listing.transaction_type %>">← Retour aux annonces</a>
+
+  <% if (listing.status !== 'publiee') { %>
+    <div class="alert alert-<%= listing.status === 'refusee' ? 'error' : 'info' %>">
+      Statut : <strong><%= h.statusLabel(listing) %></strong>
+      <% if (listing.status === 'en_attente') { %>— visible uniquement par vous jusqu'à validation par l'administrateur.<% } %>
+      <% if (listing.status === 'refusee') { %>— modifiez l'annonce pour la soumettre à nouveau.<% } %>
+    </div>
+  <% } %>
+
+  <div class="listing-layout">
+    <div class="listing-main">
+      <div class="gallery">
+        <div class="gallery-main">
+          <% if (photos.length) { %>
+            <img id="gallery-main" src="/uploads/<%= photos[0].filename %>" alt="<%= listing.title %>">
+          <% } else { %>
+            <img src="/img/placeholder.svg" alt="" class="placeholder">
+          <% } %>
+          <span class="badge badge-<%= listing.transaction_type %>"><%= config.transactions[listing.transaction_type] %></span>
+        </div>
+        <% if (photos.length > 1) { %>
+          <div class="gallery-thumbs">
+            <% photos.forEach((p, i) => { %>
+              <button type="button" class="thumb <%= i === 0 ? 'active' : '' %>" data-src="/uploads/<%= p.filename %>" aria-label="Photo <%= i + 1 %>">
+                <img src="/uploads/<%= p.filename %>" alt="" loading="lazy">
+              </button>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+
+      <h1 class="listing-title"><%= listing.title %></h1>
+      <div class="listing-price"><%= h.formatPrice(listing.price, listing.price_period) %></div>
+      <div class="listing-loc">📍 <%= listing.quartier ? listing.quartier + ', ' : '' %><%= listing.localite %></div>
+
+      <dl class="facts">
+        <div><dt>Type</dt><dd><%= config.types[listing.property_type] %></dd></div>
+        <div><dt>Transaction</dt><dd><%= config.transactions[listing.transaction_type] %></dd></div>
+        <% if (listing.surface) { %><div><dt>Surface</dt><dd><%= h.formatNumber(listing.surface) %> m²</dd></div><% } %>
+        <% if (listing.rooms) { %><div><dt>Pièces</dt><dd><%= listing.rooms %></dd></div><% } %>
+        <div><dt>Publiée</dt><dd><%= h.formatDate(listing.created_at) %></dd></div>
+        <div><dt>Vues</dt><dd><%= listing.views %></dd></div>
+      </dl>
+
+      <h2>Description</h2>
+      <div class="description"><%= listing.description %></div>
+    </div>
+
+    <aside class="listing-side">
+      <div class="contact-card" id="contact">
+        <div class="owner">
+          <div class="avatar"><%= listing.owner_name.charAt(0).toUpperCase() %></div>
+          <div><strong><%= listing.owner_name %></strong><span class="muted">Annonceur</span></div>
+        </div>
+
+        <% if (listing.status === 'conclue') { %>
+          <p class="alert alert-info">Ce bien a été <%= listing.transaction_type === 'location' ? 'loué' : 'vendu' %>.</p>
+        <% } else { %>
+          <a class="btn btn-primary btn-block" href="tel:+<%= phone %>">📞 <%= h.displayPhone(phone) %></a>
+          <a class="btn btn-whatsapp btn-block" target="_blank" rel="noopener"
+             href="<%= h.whatsappLink(phone, `Bonjour, je suis intéressé(e) par votre annonce « ${listing.title} » sur ${config.siteName}.`) %>">Écrire sur WhatsApp</a>
+
+          <% if (listing.status === 'publiee' && !isOwner) { %>
+            <form method="post" action="/annonces/<%= listing.id %>/contact" class="form contact-form">
+              <h3>Envoyer un message</h3>
+              <input name="name" required maxlength="80" placeholder="Votre nom" value="<%= user ? user.name : '' %>" aria-label="Votre nom">
+              <input name="phone" required placeholder="Votre téléphone" value="<%= user ? h.displayPhone(user.phone) : '' %>" aria-label="Votre téléphone">
+              <textarea name="message" required minlength="5" maxlength="2000" rows="4" aria-label="Message">Bonjour, je suis intéressé(e) par votre bien. Est-il toujours disponible ?</textarea>
+              <button class="btn btn-outline btn-block">Envoyer</button>
+            </form>
+          <% } %>
+        <% } %>
+        <p class="safety">⚠️ Ne versez jamais d'argent avant d'avoir visité le bien et vérifié les papiers (titre foncier, délibération, bail).</p>
+      </div>
+
+      <% if (canManage) { %>
+        <div class="manage-card">
+          <h3>Gérer l'annonce</h3>
+          <a class="btn btn-outline btn-block" href="/annonces/<%= listing.id %>/modifier">✏️ Modifier</a>
+          <% if (listing.status === 'publiee') { %>
+            <form method="post" action="/annonces/<%= listing.id %>/statut">
+              <input type="hidden" name="statut" value="conclue">
+              <button class="btn btn-outline btn-block">✅ Marquer comme <%= listing.transaction_type === 'location' ? 'louée' : 'vendue' %></button>
+            </form>
+          <% } else if (listing.status === 'conclue') { %>
+            <form method="post" action="/annonces/<%= listing.id %>/statut">
+              <input type="hidden" name="statut" value="publiee">
+              <button class="btn btn-outline btn-block">↩️ Remettre en ligne</button>
+            </form>
+          <% } %>
+          <% if (user.isAdmin && listing.status === 'en_attente') { %>
+            <form method="post" action="/admin/annonces/<%= listing.id %>/valider"><button class="btn btn-primary btn-block">Valider l'annonce</button></form>
+            <form method="post" action="/admin/annonces/<%= listing.id %>/refuser"><button class="btn btn-danger-outline btn-block">Refuser</button></form>
+          <% } %>
+          <form method="post" action="/annonces/<%= listing.id %>/supprimer" data-confirm="Supprimer définitivement cette annonce ?">
+            <button class="btn btn-danger-outline btn-block">🗑️ Supprimer</button>
+          </form>
+        </div>
+      <% } %>
+    </aside>
+  </div>
+
+  <% if (similar.length) { %>
+    <h2 class="section-title">Annonces similaires</h2>
+    <div class="grid">
+      <% similar.forEach(l => { %><%- include('partials/card', { l }) %><% }) %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

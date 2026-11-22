@@ -1,0 +1,94 @@
+<%- include('partials/header') %>
+<section class="container section">
+  <div class="section-head">
+    <h1>Bonjour <%= user.name %></h1>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/publier">+ Nouvelle annonce</a>
+      <a class="btn btn-outline" href="/demandes/nouvelle">+ Nouvelle recherche</a>
+    </div>
+  </div>
+
+  <h2>Messages reçus <% if (unreadIds.length) { %><span class="pill"><%= unreadIds.length %> nouveau<%= unreadIds.length > 1 ? 'x' : '' %></span><% } %></h2>
+  <% if (messages.length) { %>
+    <div class="messages">
+      <% messages.forEach(m => { %>
+        <article class="message <%= unreadIds.includes(m.id) ? 'unread' : '' %>">
+          <div class="message-head">
+            <strong><%= m.sender_name %></strong>
+            <span class="muted">· à propos de <a href="/annonces/<%= m.listing_id %>"><%= m.listing_title %></a> · <%= h.timeAgo(m.created_at) %></span>
+          </div>
+          <p><%= m.body %></p>
+          <div class="btn-row">
+            <a class="btn btn-small btn-outline" href="tel:+<%= m.sender_phone %>">📞 <%= h.displayPhone(m.sender_phone) %></a>
+            <a class="btn btn-small btn-whatsapp" target="_blank" rel="noopener" href="<%= h.whatsappLink(m.sender_phone, `Bonjour ${m.sender_name}, suite à votre message sur ${config.siteName} concernant « ${m.listing_title} »…`) %>">WhatsApp</a>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="muted">Aucun message pour le moment.</p>
+  <% } %>
+
+  <h2>Mes annonces (<%= myListings.length %>)</h2>
+  <% if (myListings.length) { %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th></th><th>Annonce</th><th>Prix</th><th>Statut</th><th>Vues</th><th></th></tr></thead>
+        <tbody>
+          <% myListings.forEach(l => { %>
+            <tr>
+              <td><img class="mini" src="<%= l.cover ? '/uploads/' + l.cover : '/img/placeholder.svg' %>" alt=""></td>
+              <td><a href="/annonces/<%= l.id %>"><%= l.title %></a><br><span class="muted small"><%= config.transactions[l.transaction_type] %> · <%= config.types[l.property_type] %></span></td>
+              <td><%= h.formatPrice(l.price, l.price_period) %></td>
+              <td><span class="status status-<%= l.status %>"><%= h.statusLabel(l) %></span></td>
+              <td><%= l.views %></td>
+              <td><a href="/annonces/<%= l.id %>/modifier">Modifier</a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="muted">Vous n'avez pas encore publié d'annonce. <a href="/publier">Publier maintenant</a></p>
+  <% } %>
+
+  <h2>Mes recherches (<%= myDemands.length %>)</h2>
+  <% if (myDemands.length) { %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Recherche</th><th>Budget</th><th>Statut</th><th></th></tr></thead>
+        <tbody>
+          <% myDemands.forEach(d => { %>
+            <tr>
+              <td><strong><%= config.demandTransactions[d.transaction_type] %> : <%= config.types[d.property_type] %></strong><br><span class="muted small"><%= d.localite %> — <%= d.details.slice(0, 80) %></span></td>
+              <td><%= d.budget_max ? h.formatPrice(d.budget_max) : '—' %></td>
+              <td><span class="status status-<%= d.status === 'active' ? 'publiee' : 'conclue' %>"><%= d.status === 'active' ? 'Active' : 'Clôturée' %></span></td>
+              <td class="nowrap">
+                <% if (d.status === 'active') { %>
+                  <form method="post" action="/demandes/<%= d.id %>/cloturer" class="inline"><button class="link-btn">Clôturer</button></form> ·
+                <% } %>
+                <form method="post" action="/demandes/<%= d.id %>/supprimer" class="inline" data-confirm="Supprimer cette recherche ?"><button class="link-btn danger">Supprimer</button></form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="muted">Aucune recherche publiée.</p>
+  <% } %>
+
+  <h2 id="profil">Mon profil</h2>
+  <form class="form narrow-form" method="post" action="/mon-compte/profil">
+    <label>Nom<input name="name" required maxlength="80" value="<%= user.name %>"></label>
+    <label>Téléphone (identifiant)<input value="<%= h.displayPhone(user.phone) %>" disabled></label>
+    <label>E-mail<input name="email" type="email" value="<%= user.email || '' %>"></label>
+    <fieldset>
+      <legend>Changer de mot de passe (facultatif)</legend>
+      <label>Mot de passe actuel<input name="current_password" type="password" autocomplete="current-password"></label>
+      <label>Nouveau mot de passe<input name="new_password" type="password" minlength="6" autocomplete="new-password"></label>
+    </fieldset>
+    <button class="btn btn-primary">Enregistrer</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

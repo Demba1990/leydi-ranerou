@@ -78,4 +78,12 @@ db.exec(`
   );
 `);
 
+// Date de création de la base : si elle est antérieure au démarrage du serveur,
+// c'est que les données ont bien survécu à un redémarrage (disque persistant).
+db.exec('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+// (Pour une base déjà existante, on reprend la date du plus ancien compte.)
+const oldest = db.prepare('SELECT MIN(created_at) AS t FROM users').get().t;
+db.prepare("INSERT OR IGNORE INTO meta (key, value) VALUES ('created_at', ?)").run(String(oldest || Date.now()));
+db.createdAt = Number(db.prepare("SELECT value FROM meta WHERE key = 'created_at'").get().value);
+
 module.exports = db;

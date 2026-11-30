@@ -4,7 +4,8 @@ const crypto = require('crypto');
 const express = require('express');
 const cookieParser = require('cookie-parser');
 const config = require('./src/config');
-require('./src/db');
+const db = require('./src/db');
+const startedAt = Date.now();
 const auth = require('./src/auth');
 const helpers = require('./src/helpers');
 const { removeUploaded } = require('./src/upload');
@@ -78,7 +79,12 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get('/sante', (req, res) => res.json({ ok: true }));
+app.get('/sante', (req, res) => res.json({
+  ok: true,
+  baseCreeeLe: new Date(db.createdAt).toISOString(),
+  serveurDemarreLe: new Date(startedAt).toISOString(),
+  donneesConserveesApresRedemarrage: db.createdAt < startedAt - 1000,
+}));
 app.use(require('./src/routes/public'));
 app.use(require('./src/routes/auth'));
 app.use(require('./src/routes/account'));

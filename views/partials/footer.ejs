@@ -20,7 +20,7 @@
       <% if (config.contactPhone) { %><a href="tel:+<%= h.normalizePhone(config.contactPhone) %>">Contact : <%= h.displayPhone(h.normalizePhone(config.contactPhone)) %></a><% } %>
     </div>
   </div>
-  <div class="container footer-bottom">© <%= new Date().getFullYear() %> <%= config.siteName %> — Sénégal</div>
+  <div class="container footer-bottom">© <%= new Date().getFullYear() %> <%= config.siteName %> — Sénégal · <a href="/cgu">Conditions d'utilisation</a> · <a href="/confidentialite">Confidentialité</a></div>
 </footer>
 <script src="/js/app.js?v=<%= v %>" defer></script>
 </body>

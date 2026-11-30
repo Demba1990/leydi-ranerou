@@ -1,15 +1,13 @@
 # Déploiement sur Render (https://render.com) via "New > Blueprint".
 #
-# OFFRE GRATUITE (test) : pas de disque persistant. Les annonces, comptes et photos
-# sont EFFACÉS à chaque redémarrage (le service gratuit s'endort après ~15 min sans visite).
-#
-# Pour passer en production, remplacez "plan: free" par "plan: starter" et
-# décommentez le bloc "disk" ci-dessous.
+# Offre Starter (payante) + disque persistant de 1 Go monté sur /data :
+# la base de données et les photos sont conservées entre les redémarrages et les mises à jour.
+# Render fait aussi une sauvegarde automatique (snapshot) quotidienne du disque.
 services:
   - type: web
     name: leydi-ranerou
     runtime: docker
-    plan: free
+    plan: starter
     healthCheckPath: /sante
     envVars:
       - key: NODE_ENV
@@ -22,7 +20,9 @@ services:
         sync: false
       - key: CONTACT_PHONE
         sync: false
-    # disk:
-    #   name: ranerou-data
-    #   mountPath: /data
-    #   sizeGB: 1
+      - key: LEGAL_NAME
+        sync: false
+    disk:
+      name: sama-ker-data
+      mountPath: /data
+      sizeGB: 1

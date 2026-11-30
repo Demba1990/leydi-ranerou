@@ -13,6 +13,8 @@ module.exports = {
   siteName: process.env.SITE_NAME || 'Sama Kër',
   siteTagline: 'Immobilier au Sénégal',
   contactPhone: process.env.CONTACT_PHONE || '',
+  // Nom (personne ou structure) responsable du site, affiché dans les pages légales.
+  legalName: process.env.LEGAL_NAME || "l'équipe Sama Kër",
 
   // Si true, les annonces doivent être validées par un administrateur avant publication.
   moderation: process.env.MODERATION !== 'false',

@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+<section class="container section narrow prose">
+  <h1>Politique de confidentialité</h1>
+  <p class="muted">Dernière mise à jour : 30 novembre 2026</p>
+
+  <p><%= config.siteName %>, édité par <%= config.legalName %>, s'engage à protéger vos données personnelles conformément à la <strong>loi n° 2008-12 du 25 janvier 2008 sur la protection des données à caractère personnel</strong> au Sénégal.</p>
+
+  <h2>Données collectées</h2>
+  <ul>
+    <li><strong>Compte</strong> : nom, numéro de téléphone, adresse e-mail (facultative), mot de passe (enregistré sous forme chiffrée, jamais en clair).</li>
+    <li><strong>Annonces et recherches</strong> : description du bien, prix, région, ville et quartier, photos, numéro de contact.</li>
+    <li><strong>Messages</strong> envoyés aux annonceurs : nom, téléphone et texte du message.</li>
+    <li><strong>Données techniques</strong> : un cookie de connexion (nécessaire pour rester connecté) et l'adresse IP, utilisée uniquement pour bloquer les abus.</li>
+  </ul>
+  <p>Les informations cachées dans les photos (comme la <strong>position GPS</strong> enregistrée par les téléphones) sont <strong>supprimées automatiquement</strong> à l'envoi.</p>
+
+  <h2>Pourquoi ces données</h2>
+  <ul>
+    <li>Faire fonctionner le service : publier les annonces et permettre aux acheteurs et locataires de contacter les annonceurs.</li>
+    <li>Assurer la sécurité du site et lutter contre les fraudes et le spam.</li>
+  </ul>
+  <p>Vos données ne sont <strong>ni vendues ni louées</strong>, et ne sont pas utilisées pour de la publicité.</p>
+
+  <h2>Ce qui est public</h2>
+  <p>Votre <strong>nom</strong> et le <strong>numéro de téléphone</strong> de contact apparaissent sur vos annonces et vos recherches publiées, afin que l'on puisse vous joindre. Votre e-mail et votre mot de passe ne sont jamais affichés.</p>
+
+  <h2>Durée de conservation</h2>
+  <p>Vos données sont conservées tant que votre compte existe. Lorsque vous supprimez votre compte, vos annonces, photos, recherches et messages reçus sont effacés.</p>
+
+  <h2>Hébergement</h2>
+  <p>Le site est hébergé par Render (Render Services, Inc.). Les polices d'écriture sont chargées depuis Google Fonts, qui reçoit à cette occasion l'adresse IP du visiteur.</p>
+
+  <h2>Vos droits</h2>
+  <p>Vous disposez d'un droit d'accès, de rectification, d'opposition et de suppression de vos données. Vous pouvez modifier votre profil et <strong>supprimer votre compte</strong> à tout moment depuis « Mon compte »<% if (config.contactPhone) { %>, ou contacter l'équipe au <a href="tel:+<%= h.normalizePhone(config.contactPhone) %>"><%= h.displayPhone(h.normalizePhone(config.contactPhone)) %></a><% } %>.</p>
+  <p>Vous pouvez également saisir la <strong>Commission de Protection des Données Personnelles (CDP)</strong> du Sénégal.</p>
+</section>
+<%- include('partials/footer') %>

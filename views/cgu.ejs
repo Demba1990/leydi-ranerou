@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+<section class="container section narrow prose">
+  <h1>Conditions générales d'utilisation</h1>
+  <p class="muted">Dernière mise à jour : 30 novembre 2026</p>
+
+  <h2>1. Le service</h2>
+  <p><strong><%= config.siteName %></strong> est une plateforme gratuite de petites annonces immobilières au Sénégal, éditée par <%= config.legalName %>. Elle permet de publier et de consulter des annonces de vente et de location, ainsi que des recherches de biens, et de mettre en relation les particuliers.</p>
+  <p><%= config.siteName %> n'est ni agent immobilier, ni notaire, ni intermédiaire de paiement. Le site <strong>n'intervient pas dans les transactions</strong> : les visites, la vérification des documents, les négociations et les paiements se font directement entre les personnes, sous leur seule responsabilité.</p>
+
+  <h2>2. Compte utilisateur</h2>
+  <ul>
+    <li>Un compte est nécessaire pour publier une annonce ou une recherche. Il est créé avec un numéro de téléphone valide dont vous êtes le titulaire.</li>
+    <li>Vous êtes responsable de la confidentialité de votre mot de passe et de toute activité réalisée avec votre compte.</li>
+    <li>Vous pouvez supprimer votre compte à tout moment depuis « Mon compte ».</li>
+  </ul>
+
+  <h2>3. Règles de publication</h2>
+  <p>En publiant une annonce, vous garantissez que :</p>
+  <ul>
+    <li>vous êtes propriétaire du bien ou dûment autorisé à le vendre ou à le louer ;</li>
+    <li>les informations (prix, surface, localisation, état, documents disponibles) sont exactes et à jour ;</li>
+    <li>les photos sont celles du bien et vous avez le droit de les publier.</li>
+  </ul>
+  <p>Sont interdits : les annonces fausses ou trompeuses, les tentatives d'escroquerie (demande d'avance sans visite, faux documents…), les doublons, les contenus injurieux, discriminatoires ou contraires à la loi, et toute annonce sans rapport avec l'immobilier.</p>
+  <p>Marquez votre annonce comme « vendue » ou « louée » dès que le bien n'est plus disponible.</p>
+
+  <h2>4. Modération</h2>
+  <p><%= config.moderation ? "Les annonces sont vérifiées avant leur mise en ligne. " : "" %>L'équipe du site peut refuser, retirer ou modifier toute annonce ou recherche ne respectant pas ces conditions, et suspendre ou supprimer le compte concerné, sans préavis.</p>
+
+  <h2>5. Prudence et responsabilité</h2>
+  <ul>
+    <li>Visitez toujours le bien et vérifiez les papiers (titre foncier, bail, délibération, identité du vendeur) avant tout paiement.</li>
+    <li>Pour une vente, passez par un notaire. Pour une location, signez un contrat de bail écrit et demandez des reçus.</li>
+    <li><%= config.siteName %> ne garantit pas l'exactitude des annonces et ne peut être tenu responsable des litiges, pertes ou préjudices résultant des échanges entre utilisateurs.</li>
+  </ul>
+  <p>Si vous constatez une annonce suspecte, signalez-la à l'équipe du site<% if (config.contactPhone) { %> au <a href="tel:+<%= h.normalizePhone(config.contactPhone) %>"><%= h.displayPhone(h.normalizePhone(config.contactPhone)) %></a><% } %>.</p>
+
+  <h2>6. Données personnelles</h2>
+  <p>Le traitement de vos données est décrit dans la <a href="/confidentialite">politique de confidentialité</a>.</p>
+
+  <h2>7. Droit applicable</h2>
+  <p>Les présentes conditions sont soumises au droit sénégalais. Elles peuvent être modifiées à tout moment ; la version en vigueur est celle publiée sur cette page.</p>
+</section>
+<%- include('partials/footer') %>

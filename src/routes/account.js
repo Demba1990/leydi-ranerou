@@ -4,7 +4,8 @@ const config = require('../config');
 const h = require('../helpers');
 const auth = require('../auth');
 const listings = require('../listings');
-const { upload, removeUploaded } = require('../upload');
+const { upload, processImages, removeUploaded } = require('../upload');
+const rate = require('../ratelimit');
 
 const router = express.Router();
 router.use(['/publier', '/mon-compte', '/demandes/nouvelle'], auth.requireAuth);
@@ -31,12 +32,13 @@ router.get('/publier', (req, res) => {
   res.render('listing-form', { title: 'Publier une annonce', values: { transaction_type: t }, errors: [], photos: [], editing: false });
 });
 
-router.post('/publier', upload.array('photos', config.maxPhotos), (req, res) => {
+router.post('/publier', rate.publish, upload.array('photos', config.maxPhotos), async (req, res) => {
   const { errors, data } = listings.validateListing(req.body);
   if (errors.length) {
     removeUploaded(req.files);
     return res.status(400).render('listing-form', { title: 'Publier une annonce', values: req.body, errors, photos: [], editing: false });
   }
+  await processImages(req.files);
   const now = Date.now();
   const status = config.moderation && !req.user.isAdmin ? 'en_attente' : 'publiee';
   const r = db.prepare(`INSERT INTO listings
@@ -59,7 +61,7 @@ router.get('/annonces/:id/modifier', auth.requireAuth, (req, res) => {
   res.render('listing-form', { title: "Modifier l'annonce", values: listing, errors: [], photos: listings.photos(listing.id), editing: true });
 });
 
-router.post('/annonces/:id/modifier', auth.requireAuth, upload.array('photos', config.maxPhotos), (req, res) => {
+router.post('/annonces/:id/modifier', auth.requireAuth, rate.publish, upload.array('photos', config.maxPhotos), async (req, res) => {
   const listing = loadOwned(req, res);
   if (!listing) return removeUploaded(req.files);
   const { errors, data } = listings.validateListing(req.body);
@@ -75,6 +77,7 @@ router.post('/annonces/:id/modifier', auth.requireAuth, upload.array('photos', c
     });
   }
 
+  await processImages(files);
   let status = listing.status;
   if (status === 'refusee') status = config.moderation && !req.user.isAdmin ? 'en_attente' : 'publiee';
 
@@ -115,7 +118,7 @@ router.get('/demandes/nouvelle', (req, res) => {
   res.render('demand-form', { title: 'Publier une recherche', values: { transaction_type: t }, errors: [] });
 });
 
-router.post('/demandes/nouvelle', (req, res) => {
+router.post('/demandes/nouvelle', rate.demand, (req, res) => {
   const v = {
     transaction_type: req.body.transaction_type,
     property_type: req.body.property_type,
@@ -181,6 +184,23 @@ router.post('/mon-compte/profil', auth.requireAuth, (req, res) => {
   }
   res.flash('success', 'Profil mis à jour.');
   res.redirect('/mon-compte#profil');
+});
+
+router.post('/mon-compte/supprimer', auth.requireAuth, (req, res) => {
+  if (req.user.isAdmin) {
+    res.flash('error', "Le compte administrateur ne peut pas être supprimé depuis cette page.");
+    return res.redirect('/mon-compte#supprimer');
+  }
+  const u = db.prepare('SELECT password_hash FROM users WHERE id = ?').get(req.user.id);
+  if (!auth.verifyPassword(String(req.body.password || ''), u.password_hash)) {
+    res.flash('error', "Mot de passe incorrect : le compte n'a pas été supprimé.");
+    return res.redirect('/mon-compte#supprimer');
+  }
+  db.prepare('SELECT id FROM listings WHERE user_id = ?').all(req.user.id).forEach((l) => listings.remove(l.id));
+  db.prepare('DELETE FROM users WHERE id = ?').run(req.user.id);
+  res.clearCookie('sid', { path: '/' });
+  res.flash('success', 'Votre compte et toutes vos données ont été supprimés.');
+  res.redirect('/');
 });
 
 module.exports = router;

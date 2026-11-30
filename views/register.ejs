@@ -14,6 +14,7 @@
     <label>Confirmer le mot de passe *<input name="password2" type="password" required minlength="6" autocomplete="new-password"></label>
     <button class="btn btn-primary btn-block btn-lg">Créer mon compte</button>
   </form>
+  <p class="center muted small">En créant un compte, vous acceptez les <a href="/cgu">conditions d'utilisation</a> et la <a href="/confidentialite">politique de confidentialité</a>.</p>
   <p class="center">Déjà inscrit ? <a href="/connexion<%= suite ? '?suite=' + encodeURIComponent(suite) : '' %>">Se connecter</a></p>
 </section>
 <%- include('partials/footer') %>

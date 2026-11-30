@@ -2,6 +2,7 @@ const express = require('express');
 const db = require('../db');
 const h = require('../helpers');
 const auth = require('../auth');
+const rate = require('../ratelimit');
 
 const router = express.Router();
 
@@ -31,7 +32,7 @@ router.get('/inscription', (req, res) => {
   res.render('register', { title: 'Créer un compte', values: {}, errors: [], suite: req.query.suite || '' });
 });
 
-router.post('/inscription', (req, res) => {
+router.post('/inscription', rate.register, (req, res) => {
   const values = { name: String(req.body.name || '').trim(), phone: req.body.phone || '', email: String(req.body.email || '').trim() };
   const errors = [];
   const phone = h.normalizePhone(values.phone);

@@ -90,5 +90,14 @@
     </fieldset>
     <button class="btn btn-primary">Enregistrer</button>
   </form>
+
+  <% if (!user.isAdmin) { %>
+    <h2 id="supprimer">Supprimer mon compte</h2>
+    <p class="muted">Votre compte, vos annonces, vos photos, vos recherches et vos messages seront définitivement effacés.</p>
+    <form class="form narrow-form" method="post" action="/mon-compte/supprimer" data-confirm="Supprimer définitivement votre compte et toutes vos annonces ? Cette action est irréversible.">
+      <label>Confirmez avec votre mot de passe<input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="btn btn-danger-outline">Supprimer définitivement mon compte</button>
+    </form>
+  <% } %>
 </section>
 <%- include('partials/footer') %>

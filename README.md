@@ -11,7 +11,9 @@ Site web pour **vendre, acheter et louer** des biens immobiliers partout au Sén
 - **Espace personnel** : mes annonces (modifier, marquer vendu/loué, supprimer), mes recherches, messages reçus, profil.
 - **Administration** : validation/refus des annonces (modération), statistiques, gestion des utilisateurs, réinitialisation de mot de passe.
 - Comptes avec **numéro de téléphone** (numéros sénégalais et internationaux pour la diaspora).
-- Responsive (téléphone, tablette, ordinateur), léger, sans dépendance externe côté navigateur.
+- Photos compressées automatiquement (WebP, 1600 px max) et nettoyées de leurs métadonnées (position GPS).
+- Protection anti-spam (limites par adresse IP), pages CGU et confidentialité, suppression de compte, robots.txt et sitemap.xml pour Google.
+- Responsive (téléphone, tablette, ordinateur), léger.
 
 ## Technique
 
@@ -39,7 +41,8 @@ Pour avoir un compte administrateur, créez un fichier `.env` (copie de `.env.ex
 | `DATA_DIR` | Dossier persistant (base + photos) | `./data` |
 | `ADMIN_PHONE` / `ADMIN_PASSWORD` | Compte admin créé au démarrage | — |
 | `ADMIN_NAME` | Nom de l'admin | `Administrateur` |
-| `CONTACT_PHONE` | Numéro affiché en pied de page | — |
+| `CONTACT_PHONE` | Numéro affiché en pied de page et pages légales | — |
+| `LEGAL_NAME` | Responsable du site (CGU, confidentialité) | `l'équipe Sama Kër` |
 | `MODERATION` | `false` = publication sans validation | `true` |
 | `SITE_NAME` | Nom du site | `Sama Kër` |
 | `COOKIE_SECURE` | `false` si le site est en HTTP sans HTTPS | `true` en production |
@@ -53,7 +56,7 @@ La liste des régions et des types de biens se modifie dans `src/config.js`.
 ### Option 1 — Render (le plus simple)
 
 1. Mettez le projet sur GitHub.
-2. Sur https://render.com : **New → Blueprint**, choisissez le dépôt. Le fichier `render.yaml` configure tout (Docker + disque de 1 Go monté sur `/data`).
+2. Sur https://render.com : **New → Blueprint**, choisissez le dépôt. Le fichier `render.yaml` configure tout (offre Starter, Docker, disque de 1 Go monté sur `/data`).
 3. Renseignez `ADMIN_PHONE`, `ADMIN_PASSWORD` (et `CONTACT_PHONE`) quand Render les demande.
 4. Le site est en ligne en HTTPS sur `https://leydi-ranerou.onrender.com` ; vous pouvez ajouter votre nom de domaine.
 

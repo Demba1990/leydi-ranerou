@@ -3,6 +3,7 @@ const db = require('../db');
 const config = require('../config');
 const h = require('../helpers');
 const listings = require('../listings');
+const rate = require('../ratelimit');
 
 const router = express.Router();
 
@@ -65,7 +66,7 @@ router.get('/annonces/:id', (req, res, next) => {
   });
 });
 
-router.post('/annonces/:id/contact', (req, res, next) => {
+router.post('/annonces/:id/contact', rate.contact, (req, res, next) => {
   const id = h.parseIntSafe(req.params.id);
   const listing = id && listings.get(id);
   if (!listing || listing.status !== 'publiee') return next();
@@ -94,6 +95,35 @@ router.get('/demandes', (req, res) => {
 
 router.get('/a-propos', (req, res) => {
   res.render('about', { title: `À propos de ${config.siteName}` });
+});
+
+router.get('/cgu', (req, res) => res.render('cgu', { title: "Conditions générales d'utilisation" }));
+router.get('/confidentialite', (req, res) => res.render('confidentialite', { title: 'Politique de confidentialité' }));
+
+// ---- Référencement (Google) ----
+const origin = (req) => `${req.protocol}://${req.get('host')}`;
+
+router.get('/robots.txt', (req, res) => {
+  res.type('text/plain').send([
+    'User-agent: *',
+    'Disallow: /admin',
+    'Disallow: /mon-compte',
+    'Disallow: /publier',
+    'Disallow: /connexion',
+    'Disallow: /inscription',
+    `Sitemap: ${origin(req)}/sitemap.xml`,
+    '',
+  ].join('\n'));
+});
+
+router.get('/sitemap.xml', (req, res) => {
+  const base = origin(req);
+  const pages = ['/', '/annonces', '/annonces?transaction=vente', '/annonces?transaction=location', '/demandes', '/a-propos'];
+  const items = db.prepare("SELECT id, updated_at FROM listings WHERE status = 'publiee' ORDER BY updated_at DESC LIMIT 5000").all();
+  const esc = (s) => s.replace(/&/g, '&amp;');
+  const urls = pages.map((p) => `<url><loc>${esc(base + p)}</loc></url>`)
+    .concat(items.map((l) => `<url><loc>${base}/annonces/${l.id}</loc><lastmod>${new Date(l.updated_at).toISOString().slice(0, 10)}</lastmod></url>`));
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 });
 
 module.exports = router;

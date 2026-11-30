@@ -1,15 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice">
-  <rect width="1600" height="500" fill="#2f6b4f"/>
-  <circle cx="1280" cy="140" r="70" fill="#f3b46d" opacity=".9"/>
-  <path d="M0 380 Q300 330 620 360 T1250 350 T1600 345 V500 H0 Z" fill="#c8742b" opacity=".55"/>
-  <path d="M0 430 Q400 390 800 420 T1600 410 V500 H0 Z" fill="#a85d1f" opacity=".6"/>
-  <g fill="#173b2b">
-    <rect x="180" y="250" width="12" height="140"/><ellipse cx="186" cy="245" rx="80" ry="22"/>
-    <rect x="1420" y="270" width="10" height="110"/><ellipse cx="1425" cy="265" rx="64" ry="18"/>
-    <rect x="980" y="300" width="8" height="70"/><ellipse cx="984" cy="296" rx="44" ry="12"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" preserveAspectRatio="xMaxYMax slice">
+  <!-- Étoile du drapeau, en filigrane -->
+  <path transform="translate(1290 190) scale(5.2)" d="M0 -30 L7 -9.5 L28.5 -9.3 L11.3 3.6 L17.6 24.3 L0 11.8 L-17.6 24.3 L-11.3 3.6 L-28.5 -9.3 L-7 -9.5 Z"
+        fill="#fdef42" opacity=".1"/>
+  <!-- Collines -->
+  <path d="M0 410 Q300 365 640 388 T1260 375 T1600 368 V500 H0 Z" fill="#004d24" opacity=".55"/>
+  <!-- Baobab et maisons -->
+  <g fill="#003a1b" opacity=".75">
+    <path d="M1380 392 V300 q-4 -30 -30 -44 q22 6 34 24 q2 -26 -14 -48 q22 16 22 46 q12 -22 36 -28 q-24 16 -28 50 V392 Z"/>
+    <g transform="translate(980 318)">
+      <path d="M0 44 L46 8 L92 44 Z"/><rect x="9" y="44" width="74" height="46"/>
+      <path d="M118 56 L154 26 L190 56 Z"/><rect x="125" y="56" width="58" height="34"/>
+    </g>
   </g>
-  <g fill="#173b2b" transform="translate(520 290)">
-    <path d="M0 50 L50 10 L100 50 Z"/><rect x="10" y="50" width="80" height="50"/>
-    <path d="M130 60 L170 28 L210 60 Z"/><rect x="138" y="60" width="64" height="40"/>
+  <g opacity=".85">
+    <rect x="1008" y="378" width="10" height="12" fill="#fdef42"/>
+    <rect x="1134" y="386" width="9" height="10" fill="#fdef42"/>
   </g>
+  <!-- Bande tricolore ondulée -->
+  <path d="M0 452 Q400 425 800 446 T1600 438 V448 Q1200 456 800 456 T0 462 Z" fill="#fdef42" opacity=".9"/>
+  <path d="M0 462 Q400 446 800 456 T1600 448 V458 Q1200 466 800 466 T0 472 Z" fill="#e31b23" opacity=".9"/>
 </svg>

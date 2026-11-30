@@ -31,7 +31,7 @@
           <% } %>
         </select>
       </label>
-      <label>Localité *
+      <label>Région *
         <select name="localite" required>
           <option value="">— Choisir —</option>
           <% for (const loc of config.localites) { %>
@@ -41,8 +41,8 @@
       </label>
     </div>
 
-    <label>Quartier / précision de l'adresse
-      <input name="quartier" maxlength="120" placeholder="Ex : près du marché, route de Linguère…" value="<%= v.quartier || '' %>">
+    <label>Ville et quartier *
+      <input name="quartier" required minlength="2" maxlength="120" placeholder="Ex : Keur Massar, Cité Gadaye — ou — Touba, Darou Khoudoss" value="<%= v.quartier || '' %>">
     </label>
 
     <label>Titre de l'annonce *

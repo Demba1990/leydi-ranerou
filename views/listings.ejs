@@ -12,7 +12,7 @@
     <% for (const k of ['transaction', 'type', 'localite', 'prix_max']) { if (query[k]) { %>
       <input type="hidden" name="<%= k %>" value="<%= query[k] %>">
     <% } } %>
-    <input type="search" name="q" placeholder="Mot-clé (ex : clôturé, carrelé…)" value="<%= query.q || '' %>" aria-label="Mot-clé">
+    <input type="search" name="q" placeholder="Ville, quartier ou mot-clé (ex : Mbour, clôturé…)" value="<%= query.q || '' %>" aria-label="Ville, quartier ou mot-clé">
     <input type="text" name="prix_min" inputmode="numeric" placeholder="Prix min" value="<%= query.prix_min || '' %>" aria-label="Prix minimum">
     <select name="pieces" aria-label="Pièces minimum">
       <option value="">Pièces</option>

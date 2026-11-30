@@ -1,11 +1,11 @@
-# Leydi Ranérou — Immobilier à Ranérou (Sénégal)
+# Sama Kër — Immobilier au Sénégal
 
-Site web pour **vendre, acheter et louer** des biens immobiliers à Ranérou et dans le département de Ranérou-Ferlo : maisons, appartements, chambres, terrains à bâtir, terrains agricoles et boutiques.
+Site web pour **vendre, acheter et louer** des biens immobiliers partout au Sénégal (14 régions) : maisons, appartements, chambres, terrains à bâtir, terrains agricoles et boutiques.
 
 ## Fonctionnalités
 
-- **Annonces** à vendre / à louer avec jusqu'à 8 photos, prix en FCFA, surface, pièces, localité et quartier.
-- **Recherche** par type (achat/location), type de bien, localité, budget, nombre de pièces et mot-clé, avec tri par prix.
+- **Annonces** à vendre / à louer avec jusqu'à 8 photos, prix en FCFA, surface, pièces, région, ville et quartier.
+- **Recherche** par type (achat/location), type de bien, région, ville, budget, nombre de pièces et mot-clé, avec tri par prix.
 - **Contact direct** du propriétaire : appel, WhatsApp (message pré-rempli) ou message via le site.
 - **Recherches publiées** (« Je cherche… ») : acheteurs et locataires décrivent leur besoin, les propriétaires les appellent.
 - **Espace personnel** : mes annonces (modifier, marquer vendu/loué, supprimer), mes recherches, messages reçus, profil.
@@ -41,10 +41,10 @@ Pour avoir un compte administrateur, créez un fichier `.env` (copie de `.env.ex
 | `ADMIN_NAME` | Nom de l'admin | `Administrateur` |
 | `CONTACT_PHONE` | Numéro affiché en pied de page | — |
 | `MODERATION` | `false` = publication sans validation | `true` |
-| `SITE_NAME` | Nom du site | `Leydi Ranérou` |
+| `SITE_NAME` | Nom du site | `Sama Kër` |
 | `COOKIE_SECURE` | `false` si le site est en HTTP sans HTTPS | `true` en production |
 
-La liste des localités et des types de biens se modifie dans `src/config.js`.
+La liste des régions et des types de biens se modifie dans `src/config.js`.
 
 ## Déploiement
 
@@ -68,8 +68,8 @@ cp .env.example .env    # puis modifiez les valeurs
 docker compose up -d --build
 ```
 
-Placez ensuite un reverse proxy HTTPS (Caddy, Nginx + Let's Encrypt) devant le port 3000. Les données sont dans le volume Docker `ranerou-data`.
+Placez ensuite un reverse proxy HTTPS (Caddy, Nginx + Let's Encrypt) devant le port 3000. Les données sont dans le volume Docker `immo-data`.
 
 ### Sauvegarde
 
-Sauvegardez régulièrement le dossier `DATA_DIR` (fichier `ranerou.db` + dossier `uploads/`).
+Sauvegardez régulièrement le dossier `DATA_DIR` (fichier `immobilier.db` + dossier `uploads/`).

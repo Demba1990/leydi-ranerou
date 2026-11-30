@@ -7,7 +7,7 @@ services:
       - "3000:3000"
     env_file: .env
     volumes:
-      - ranerou-data:/data
+      - immo-data:/data
 
 volumes:
-  ranerou-data:
+  immo-data:

@@ -126,7 +126,7 @@ router.post('/demandes/nouvelle', (req, res) => {
   const errors = [];
   if (!config.demandTransactions[v.transaction_type]) errors.push('Choisissez « acheter » ou « louer ».');
   if (!config.types[v.property_type]) errors.push('Choisissez un type de bien.');
-  if (!config.localites.includes(v.localite)) errors.push('Choisissez une localité.');
+  if (!config.localites.includes(v.localite)) errors.push('Choisissez une région.');
   if (v.details.length < 10 || v.details.length > 2000) errors.push('Décrivez votre recherche (10 à 2000 caractères).');
   if (errors.length) return res.status(400).render('demand-form', { title: 'Publier une recherche', values: req.body, errors });
 

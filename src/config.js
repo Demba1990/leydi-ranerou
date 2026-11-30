@@ -8,10 +8,10 @@ module.exports = {
   isProd,
   dataDir,
   uploadsDir: path.join(dataDir, 'uploads'),
-  dbFile: path.join(dataDir, 'ranerou.db'),
+  dbFile: path.join(dataDir, 'immobilier.db'),
 
-  siteName: process.env.SITE_NAME || 'Leydi Ranérou',
-  siteTagline: 'Immobilier à Ranérou et dans le Ferlo',
+  siteName: process.env.SITE_NAME || 'Sama Kër',
+  siteTagline: 'Immobilier au Sénégal',
   contactPhone: process.env.CONTACT_PHONE || '',
 
   // Si true, les annonces doivent être validées par un administrateur avant publication.
@@ -56,12 +56,21 @@ module.exports = {
     an: 'par an',
   },
 
-  // Localités proposées dans les formulaires (modifiez cette liste selon vos besoins).
+  // Les 14 régions du Sénégal (la ville / le quartier est saisi librement dans l'annonce).
   localites: [
-    'Ranérou (commune)',
-    'Vélingara Ferlo',
-    'Oudalaye',
-    'Lougré Thiolly',
-    'Autre localité du département',
+    'Dakar',
+    'Diourbel',
+    'Fatick',
+    'Kaffrine',
+    'Kaolack',
+    'Kédougou',
+    'Kolda',
+    'Louga',
+    'Matam',
+    'Saint-Louis',
+    'Sédhiou',
+    'Tambacounda',
+    'Thiès',
+    'Ziguinchor',
   ],
 };

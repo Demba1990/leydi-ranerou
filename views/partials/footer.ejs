@@ -3,7 +3,7 @@
   <div class="container footer-grid">
     <div>
       <strong><%= config.siteName %></strong>
-      <p>La plateforme immobilière de Ranérou et du Ferlo : maisons, terrains, chambres et boutiques à vendre ou à louer.</p>
+      <p>La plateforme immobilière du Sénégal : maisons, terrains, chambres et boutiques à vendre ou à louer, dans les 14 régions.</p>
     </div>
     <div>
       <strong>Annonces</strong>
@@ -20,7 +20,7 @@
       <% if (config.contactPhone) { %><a href="tel:+<%= h.normalizePhone(config.contactPhone) %>">Contact : <%= h.displayPhone(h.normalizePhone(config.contactPhone)) %></a><% } %>
     </div>
   </div>
-  <div class="container footer-bottom">© <%= new Date().getFullYear() %> <%= config.siteName %> — Région de Matam, Sénégal</div>
+  <div class="container footer-bottom">© <%= new Date().getFullYear() %> <%= config.siteName %> — Sénégal</div>
 </footer>
 <script src="/js/app.js" defer></script>
 </body>

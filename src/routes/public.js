@@ -29,7 +29,7 @@ router.get('/annonces', (req, res) => {
   const result = listings.search(req.query);
   const label = config.transactions[req.query.transaction];
   res.render('listings', {
-    title: label ? `Biens ${label.toLowerCase()} à Ranérou` : 'Toutes les annonces',
+    title: label ? `Biens ${label.toLowerCase()} au Sénégal` : 'Toutes les annonces',
     ...result,
   });
 });
@@ -89,7 +89,7 @@ router.get('/demandes', (req, res) => {
   if (config.demandTransactions[req.query.transaction]) { where.push('d.transaction_type = ?'); params.push(req.query.transaction); }
   if (config.types[req.query.type]) { where.push('d.property_type = ?'); params.push(req.query.type); }
   const demands = db.prepare(`${DEMANDS_SQL} WHERE ${where.join(' AND ')} ORDER BY d.created_at DESC LIMIT 100`).all(...params);
-  res.render('demands', { title: 'Ils cherchent un bien à Ranérou', demands });
+  res.render('demands', { title: 'Ils cherchent un bien au Sénégal', demands });
 });
 
 router.get('/a-propos', (req, res) => {

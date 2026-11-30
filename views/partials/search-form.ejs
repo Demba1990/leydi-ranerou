@@ -11,8 +11,8 @@
         <option value="<%= k %>" <%= query.type === k ? 'selected' : '' %>><%= v %></option>
       <% } %>
     </select>
-    <select name="localite" aria-label="Localité">
-      <option value="">Toutes les localités</option>
+    <select name="localite" aria-label="Région">
+      <option value="">Tout le Sénégal</option>
       <% for (const loc of config.localites) { %>
         <option value="<%= loc %>" <%= query.localite === loc ? 'selected' : '' %>><%= loc %></option>
       <% } %>

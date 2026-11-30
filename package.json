@@ -1,7 +1,7 @@
 {
-  "name": "leydi-ranerou",
+  "name": "sama-ker",
   "version": "1.0.0",
-  "description": "Plateforme immobilière de Ranérou (Sénégal) : vente, achat et location de maisons, terrains et locaux.",
+  "description": "Plateforme immobilière du Sénégal : vente, achat et location de maisons, terrains et locaux.",
   "main": "server.js",
   "private": true,
   "scripts": {

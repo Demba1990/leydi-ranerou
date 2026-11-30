@@ -26,7 +26,8 @@ function validateListing(body) {
   if (!config.transactions[data.transaction_type]) errors.push('Choisissez « À vendre » ou « À louer ».');
   if (!config.types[data.property_type]) errors.push('Choisissez un type de bien.');
   if (data.price === null) errors.push('Indiquez un prix valide en FCFA.');
-  if (!config.localites.includes(data.localite)) errors.push('Choisissez une localité.');
+  if (!config.localites.includes(data.localite)) errors.push('Choisissez une région.');
+  if (!data.quartier || data.quartier.length < 2) errors.push('Indiquez la ville et le quartier.');
   if (data.transaction_type === 'location') {
     data.price_period = config.pricePeriods[body.price_period] ? body.price_period : 'mois';
   }

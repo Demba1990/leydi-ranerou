@@ -1,4 +1,6 @@
+const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const express = require('express');
 const cookieParser = require('cookie-parser');
 const config = require('./src/config');
@@ -10,6 +12,17 @@ const { removeUploaded } = require('./src/upload');
 auth.ensureAdmin(helpers.normalizePhone);
 auth.purgeExpiredSessions();
 setInterval(auth.purgeExpiredSessions, 6 * 60 * 60 * 1000).unref();
+
+// Version des fichiers CSS/JS/images : change dès que leur contenu change,
+// pour que les navigateurs téléchargent la nouvelle version au lieu de garder l'ancienne en cache.
+const assetVersion = (() => {
+  const hash = crypto.createHash('sha1');
+  for (const dir of ['css', 'js', 'img']) {
+    const full = path.join(__dirname, 'public', dir);
+    for (const file of fs.readdirSync(full).sort()) hash.update(fs.readFileSync(path.join(full, file)));
+  }
+  return hash.digest('hex').slice(0, 10);
+})();
 
 const app = express();
 app.set('view engine', 'ejs');
@@ -56,6 +69,7 @@ app.use((req, res, next) => {
     try { res.locals.flash = JSON.parse(req.cookies.flash); } catch { /* ignore */ }
     res.clearCookie('flash', { path: '/' });
   }
+  res.locals.v = assetVersion;
   res.locals.config = config;
   res.locals.h = helpers;
   res.locals.user = req.user;

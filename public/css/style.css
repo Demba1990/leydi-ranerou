@@ -138,7 +138,7 @@ code { background: var(--yellow-soft); padding: 2px 6px; border-radius: 6px; fon
 .hero {
   position: relative;
   background:
-    url("/img/hero.svg") right bottom / cover no-repeat,
+    url("/img/hero.svg?v=drapeau") right bottom / cover no-repeat,
     linear-gradient(135deg, var(--green) 0%, var(--green-dark) 60%, var(--green-deep) 100%);
   color: #fff;
   padding: 68px 0 84px;

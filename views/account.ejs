@@ -37,7 +37,7 @@
         <tbody>
           <% myListings.forEach(l => { %>
             <tr>
-              <td><img class="mini" src="<%= l.cover ? '/uploads/' + l.cover : '/img/placeholder.svg' %>" alt=""></td>
+              <td><img class="mini" src="<%= l.cover ? '/uploads/' + l.cover : '/img/placeholder.svg?v=' + v %>" alt=""></td>
               <td><a href="/annonces/<%= l.id %>"><%= l.title %></a><br><span class="muted small"><%= config.transactions[l.transaction_type] %> · <%= config.types[l.property_type] %></span></td>
               <td><%= h.formatPrice(l.price, l.price_period) %></td>
               <td><span class="status status-<%= l.status %>"><%= h.statusLabel(l) %></span></td>

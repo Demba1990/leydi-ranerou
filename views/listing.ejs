@@ -18,7 +18,7 @@
           <% if (photos.length) { %>
             <img id="gallery-main" src="/uploads/<%= photos[0].filename %>" alt="<%= listing.title %>">
           <% } else { %>
-            <img src="/img/placeholder.svg" alt="" class="placeholder">
+            <img src="/img/placeholder.svg?v=<%= v %>" alt="" class="placeholder">
           <% } %>
           <span class="badge badge-<%= listing.transaction_type %>"><%= config.transactions[listing.transaction_type] %></span>
         </div>

@@ -3,7 +3,7 @@
     <% if (l.cover) { %>
       <img src="/uploads/<%= l.cover %>" alt="<%= l.title %>" loading="lazy">
     <% } else { %>
-      <img src="/img/placeholder.svg" alt="" loading="lazy" class="placeholder">
+      <img src="/img/placeholder.svg?v=<%= v %>" alt="" loading="lazy" class="placeholder">
     <% } %>
     <span class="badge badge-<%= l.transaction_type %>"><%= config.transactions[l.transaction_type] %></span>
     <% if (l.status === 'conclue') { %><span class="badge badge-done"><%= h.statusLabel(l) %></span><% } %>
